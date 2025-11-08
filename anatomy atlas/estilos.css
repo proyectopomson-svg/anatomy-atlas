@@ -1,0 +1,224 @@
+/* --- Variables de color --- */
+:root{
+  --page-bg: #7e37db;      /* color de fondo (celeste) */
+  --panel-bg: #201826;     /* fondo oscuro del panel del modelo */
+  --cube-bg: #cecece;      /* color de los cubos grises */
+  --text-color: #030a2a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+/* --- Contenedor principal --- */
+.page {
+  max-width: 1280px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 16px;
+}
+
+/* --- COLUMNA IZQUIERDA --- */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Encabezado del cubo 1 para alinear navegación */
+.cube-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cube-header h2 {
+    margin: 0;
+    font-size: 1.2em;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.nav-button {
+    background: #3587e5;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+}
+
+/* Cada cubo gris */
+.cube {
+  background: var(--cube-bg);
+  height: 280px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  padding: 18px;
+  overflow: auto;
+}
+
+/* --- COLUMNA DERECHA --- */
+.right-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Panel contenedor del modelo */
+.model-panel {
+  position: relative;
+  width: 100%;
+}
+
+/* Contenedor de los botones - Posicionado absolutamente */
+.model-controls {
+    position: absolute;
+    top: 0px; 
+    right: 8px;
+    z-index: 10;
+    display: flex; /* Para que los botones se vean en fila */
+    gap: 10px;
+    align-items: center;
+}
+
+/* Estilo genérico de botones de control */
+.model-button {
+    background: #3587e5;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* Estilo para el selector */
+.model-select {
+    padding: 10px 15px;
+    border-radius: 4px;
+    border: 2px solid #3587e5;
+    background-color: white;
+    cursor: pointer;
+    font-weight: 700;
+    margin-left: 10px; 
+}
+
+
+/* Fondo oscuro del visor */
+.model-wrapper {
+  margin-top: 50px; /* Aumentado para dejar espacio a los controles */
+  background: var(--panel-bg);
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 680px;
+}
+
+/* Model-viewer */
+model-viewer {
+  width: 100%;
+  max-width: 520px;
+  height: 620px;
+  background: transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4) inset;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .model-wrapper { min-height: 420px; margin-top: 60px; }
+  .cube { height: 220px; }
+  model-viewer { height: 340px; max-width: 100%; }
+  .model-controls { 
+      top: 16px; 
+      right: 16px;
+      left: 16px; 
+      justify-content: flex-start; 
+  }
+  .model-select { margin-left: auto; } 
+}
+
+/* Particles Background */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: #08007e; /* fondo base */
+}
+
+/* * NUEVAS REGLAS PARA APILAR BOTONES 
+ * (Se usa el contenedor que enviaste en el HTML para apilar los 'a')
+ */
+.nav-container {
+    /* Posiciona el contenedor que agrupa ambos botones en la esquina */
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    
+    display: flex; 
+    flex-direction: column; /* <--- ESTO LOS PONE UNO ARRIBA DEL OTRO */
+    gap: 10px; /* Espacio vertical entre los botones */
+    
+    /* Para que el botón 'Info' quede abajo y el de 'Debug' arriba */
+    align-items: flex-end; /* Alinea los ítems a la derecha */
+}
+
+
+/* Navigation Sphere - Estilos base para ambos botones */
+.nav-sphere {
+  /* Eliminamos 'position: fixed', 'bottom', 'right' de aquí para que el contenedor los controle */
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #020b8f, #00137e 80%);
+  box-shadow: 0 0 20px rgba(0, 119, 255, 0.7), 0 0 40px rgba(0, 4, 255, 0.5);
+  cursor: pointer;
+  /* Aseguramos que no se estiren */
+  flex-shrink: 0; 
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.nav-sphere img {
+  width: 80%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nav-sphere:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgb(4, 0, 255), 0 0 60px rgba(0, 89, 255, 0.8);
+}

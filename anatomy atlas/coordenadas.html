@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEBUG de Coordenadas</title>
+
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: #f0f0f0; 
+        }
+        model-viewer {
+            width: 100%;
+            height: 60vh;
+            border: 1px solid #ccc;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .debug-panel {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-button {
+            background-color: #ff5555;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .output {
+            font-family: monospace;
+            white-space: pre-wrap;
+            background: #eee;
+            padding: 10px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+    </style>
+
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Herramienta de Debug de Coordenadas</h1>
+        <p>Usa el ratón para mover, rotar y hacer zoom en el modelo 3D. Luego, presiona el botón para obtener los valores de **camera-orbit** y **camera-target**.</p>
+        
+        <model-viewer
+            id="debug-visor"
+            src="modelos/humano.glb" 
+            alt="Modelo 3D de Debug"
+            camera-controls
+            auto-rotate
+            rotation-per-second="15deg"
+            shadow-intensity="1">
+        </model-viewer>
+
+        <div class="debug-panel">
+            <button id="get-coords" class="debug-button">Obtener Coordenadas</button>
+            <div id="output-coords" class="output">
+                Presiona el botón para ver las coordenadas...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const debugVisor = document.getElementById("debug-visor");
+        const getCoordsButton = document.getElementById("get-coords");
+        const outputDiv = document.getElementById("output-coords");
+
+        function getCoords() {
+            // Asegúrate de que el visor esté completamente cargado.
+            if (!debugVisor.hasAttribute('camera-controls')) {
+                outputDiv.textContent = "El visor aún no está completamente cargado.";
+                return;
+            }
+
+            // Obtener la posición actual del usuario.
+            const orbit = debugVisor.getCameraOrbit();
+            const target = debugVisor.getCameraTarget();
+
+            // Función para redondear a 3 decimales
+            const round = (val) => Math.round(val * 1000) / 1000;
+            
+            // Formatear los resultados
+            // theta y phi se devuelven en radianes y se transforman a grados para camera-orbit
+            const orbitStr = `${round(orbit.theta)}rad ${round(orbit.phi)}rad ${round(orbit.radius)}m`;
+            const targetStr = `${round(target.x)} ${round(target.y)} ${round(target.z)}`;
+            
+            // Mostrar en el div
+            outputDiv.textContent = 
+`// COORDENADAS PARA PEGAR EN ATLAS_DATA
+cameraOrbit: "${orbitStr}",
+cameraTarget: "${targetStr}"
+// Nota: Puedes usar theta/phi en grados o radianes en model-viewer. 
+// Para tu ATLAS_DATA actual, usa grados (Ej: "90deg 90deg 1.2m"). 
+// Si copias el valor 'rad', ¡recuerda convertirlo a 'deg'!`;
+        }
+
+        getCoordsButton.addEventListener("click", getCoords);
+
+        // Opcional: Ejecutar al cargar para mostrar la vista base inicial
+        debugVisor.addEventListener('load', getCoords, { once: true });
+    </script>
+</body>
+</html>

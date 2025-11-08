@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Info</title>
+  <link rel="stylesheet" href="estiloinfo.css" />
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <div class="container">
+    <div class="item">
+      <div class="glow-cube">
+        <img src="imagenes/ElChigga.jpeg" alt="Imagen 1">
+      </div>
+      <p class="caption">Miqueas Rosales</p>
+      <p class="caption">Alias: Chigga</p>
+    </div>
+
+    <div class="item">
+      <div class="glow-cube">
+        <img src="imagenes/LioTranza.jpeg" alt="Imagen 2">
+      </div>
+      <p class="caption">Lionel Acosta</p>
+      <p class="caption">Alias: Chavez</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h2>Nuestra Informacion</h2>
+    <p>
+      Somos 2 empresarios llenos de dineros y mujeres,
+      nuestro proposito es llenarnos de dinero, robarle a Elon Musk y enseñar sobre el cuerpo humano
+      Nuestras redes estaran aqui por si desean contactarnos.
+    </p>
+  </div>
+
+  <!-- Música de fondo -->
+  <audio autoplay loop hidden>
+    <source src="musica/fondo.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <script src="js/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80 },
+        "color": { "value": "#ffffff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6 },
+        "size": { "value": 3 },
+        "move": { "enable": true, "speed": 1.8 }
+      },
+      "interactivity": {
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" }
+        },
+        "modes": {
+          "repulse": { "distance": 100, "duration": 0.4 },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+  <!-- 🔊 Reproduce la música tras la primera interacción -->
+  <script>
+  document.addEventListener("click", () => {
+    const audio = document.querySelector("audio");
+    if (audio.paused) {
+      audio.play();
+    }
+  });
+  </script>
+  <a href="index.html" class="nav-sphere" title="Volver al Inicio">
+    <img src="imagenes/tetopuntoexe.png" alt="Ir a Nuestra Página">
+  </a>
+  <!-- 🔗 Redes sociales -->
+<div class="social-links">
+  <a href="https://es.wikipedia.org/wiki/WhatsApp" target="_blank" title="WhatsApp">
+    <img src="imagenes/waza.png" alt="WhatsApp">
+  </a>
+  <a href="https://youtu.be/dQw4w9WgXcQ?si=YzcsWq3DmsYLmBod" target="_blank" title="YouTube">
+    <img src="imagenes/yutun.png" alt="YouTube">
+  </a>
+  <a href="https://www.facebook.com/?locale=es_LA" target="_blank" title="Facebook">
+    <img src="imagenes/images.png" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+    <img src="imagenes/Instagram_logo_2022.svg.png" alt="Instagram">
+  </a>
+</div>
+</body>
+</html>

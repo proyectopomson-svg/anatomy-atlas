@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anatomy Atlas</title>
+    <link rel="stylesheet" href="estilos.css"/>
+    <style>
+        /* función de carga,sirve para modelos pesados */
+        #loader-overlay {
+            /* esto es para mostrarlo como noti en toda la pantalla */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Fondo semi-transparente oscuro */
+            background: rgba(0, 0, 0, 0.9);
+            /* centrar el mensaje */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Asegura que esté por encima de todo */
+            z-index: 1000;
+            color: white;
+            font-size: 20px;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .spinner {
+            /* estilo del simbolito de carga */
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db; 
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            /* animación del circulito */
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        /* definición de la animación de giro */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <div id="loader-overlay" style="display:none;">
+        <div class="spinner"></div>
+        <p>Cargando modelo 3D...</p>
+    </div>
+
+    <div id="particles-js"></div>
+    
+    <div class="page">
+
+        <aside class="left-column">
+            
+            <div class="cube" id="cube-1">
+                
+                <div class="cube-header">
+                    <button id="nav-left" class="nav-button" aria-label="Anterior elemento"> &lt; </button>
+                    <h2 id="element-name-1">Parte</h2> 
+                    <button id="nav-right" class="nav-button" aria-label="Siguiente elemento"> &gt; </button>
+                </div>
+
+                <div class="image-placeholder">
+                    <img id="element-image" src="" alt="Imagen del órgano/hueso" style="max-width: 100%; max-height: 180px; border-radius: 4px; display: none;"/>
+                    <p id="image-default-text">-</p>
+                </div>
+            </div>
+
+            <div class="cube" id="cube-2">
+                <h2 id="element-name-2">Nombre</h2>
+                <p id="cube-2-details">
+                    -
+                </p>
+            </div>
+        </aside>
+
+        <main class="right-column">
+            <div class="model-panel">
+
+                <div class="model-controls">
+                    
+                    <button id="boton-cambiar" class="model-button" aria-label="Cambiar modelo" style="margin-right: 10px;">
+                        Modelo: Humano
+                    </button>
+                    
+                    <select id="selector-partes" class="model-select" aria-label="Seleccionar parte anatómica">
+                        <option value="" disabled selected>Selecciona una Parte </option>
+                        </select>
+
+                </div>
+
+                <div class="model-wrapper">
+                    <model-viewer
+                        id="visor"
+                        src="modelos/humano.glb" 
+                        alt="Modelo 3D"
+                        camera-controls             auto-rotate                 rotation-per-second="15deg"
+                        shadow-intensity="1"
+                        exposure="1.1"
+                        style="width:100%; height:620px;">
+                    </model-viewer>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/extras.js"></script> <script src="js/particles.min.js"></script>
+    <script>
+        /* animación del fondo */
+        particlesJS("particles-js", {
+        "particles": {
+        "number": { "value": 80 },
+        "color": { "value": "#ffffff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6 },
+        "size": { "value": 3 },
+        "move": { "enable": true, "speed": 1.8 }
+        },
+        "interactivity": {
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" }
+        },
+        "modes": {
+          "repulse": { "distance": 100, "duration": 0.4 },
+          "push": { "particles_nb": 4 }
+        }
+        },
+        "retina_detect": true
+        });
+    </script>
+    
+    <div class="nav-container">
+        <a href="nuestrainfo.html" class="nav-sphere" title="Ir a Nuestra Info">
+            <img src="imagenes/informacion.png" alt="Ir a Nuestra Info">
+        </a>
+        <a href="coordenadas.html" class="nav-sphere" title="Ir a la herramienta de Coordenadas">
+            <img src="imagenes/marcianito.jpg" onerror="this.src='imagenes/informacion.png';" alt="Ir a Debug"> 
+        </a>
+    </div>
+</body>
+</html>
